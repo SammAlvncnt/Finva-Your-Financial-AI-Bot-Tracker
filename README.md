@@ -7,52 +7,157 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
-## About Laravel
+# Finva — Aplikasi Web Pencatatan Keuangan AI (Laravel PHP + MySQL)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Aplikasi web **Finva** berbasis **Laravel PHP** yang terintegrasi dengan **MySQL (XAMPP / phpMyAdmin)**, **Laravel Socialite (Google OAuth)**, dan **Bot Telegram**.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Fitur utama aplikasi:
+- **Landing Page** (Hero, Platform Features, How it Works, Benefits, dan Pricing).
+- **Autentikasi User** (Sign Up & Sign In dengan Email/Password serta **Continue with Google** via Laravel Socialite).
+- **Halaman Workspace** untuk menyimpan **Telegram User ID**, **Link Google Spreadsheet**, **Direct Link ke Bot Telegram**, dan **Preview Link Spreadsheet**.
+- **Endpoint API Bot Telegram** (`/api/bot/login` dan `/api/workspace/telegram/by-id/{telegramUserId}`).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## 1. Prasyarat Software
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Sebelum menjalankan project ini, pastikan perangkat (laptop/PC) sudah ter-install software berikut:
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+1. **XAMPP** (PHP 8.2+ & MySQL / phpMyAdmin) — [https://www.apachefriends.org](https://www.apachefriends.org)
+2. **Composer** (Package Manager PHP) — [https://getcomposer.org](https://getcomposer.org)
+3. **Git** — [https://git-scm.com](https://git-scm.com)
+4. **VS Code** atau code editor lainnya (opsional).
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Cek lewat Terminal / CMD untuk memastikan PHP, Composer, dan Git sudah siap:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+php -v
+composer -v
+git --version
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## 2. Mengakses & Mengunduh Kode dari GitHub
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Cara 1 — Menggunakan Git Clone (Direkomendasikan)
+Buka CMD / Terminal di folder tujuan (misalnya `C:\xampp\htdocs` atau `D:\Projects`), lalu jalankan:
 
-## Code of Conduct
+```bash
+git clone <URL_REPOSITORY_GITHUB>
+cd <NAMA_FOLDER_PROJECT>
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Cara 2 — Download ZIP
+1. Buka halaman repository GitHub ini.
+2. Klik tombol **Code** (hijau) → pilih **Download ZIP**.
+3. Ekstrak file `.zip` tersebut, lalu buka foldernya di **VS Code** dan buka Terminal (`Ctrl + ~`).
 
-## Security Vulnerabilities
+---
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## 3. Install Dependencies Framework Laravel
 
-## License
+Folder `vendor/` tidak ikut di-upload ke GitHub (diabaikan oleh `.gitignore`), sehingga wajib di-install terlebih dahulu di perangkat masing-masing dengan menjalankan:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+composer install
+```
+
+Tunggu hingga seluruh library Laravel dan **Laravel Socialite** selesai terunduh.
+
+---
+
+## 4. Setup File `.env` & Application Key
+
+File `.env` bersifat lokal dan tidak ikut tersimpan di GitHub. Buat file `.env` dari template `.env.example`:
+
+**Windows (CMD):**
+```cmd
+copy .env.example .env
+```
+
+**Mac / Linux / Git Bash:**
+```bash
+cp .env.example .env
+```
+
+Lalu generate `APP_KEY` Laravel dengan command:
+
+```bash
+php artisan key:generate
+```
+
+Setelah itu, buka file **`.env`** di code editor dan sesuaikan pengaturannya:
+
+```env
+APP_NAME=Finva
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://127.0.0.1:8000
+
+# Konfigurasi Database MySQL XAMPP
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=finva_db
+DB_USERNAME=root
+DB_PASSWORD=
+
+# Opsional: Konfigurasi Login Google (Laravel Socialite)
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+GOOGLE_REDIRECT_URI=http://127.0.0.1:8000/auth/google/callback
+
+# Konfigurasi Bot Telegram
+TELEGRAM_BOT_USERNAME=FinvaBot
+TELEGRAM_WEBHOOK_SECRET=
+```
+
+> **Catatan Google OAuth:** Jika ingin mengaktifkan tombol *"Continue with Google"*, isi `GOOGLE_CLIENT_ID` dan `GOOGLE_CLIENT_SECRET` dari Google Cloud Console serta daftarkan `http://127.0.0.1:8000/auth/google/callback` di bagian *Authorized redirect URIs*.
+
+---
+
+## 5. Setup Database MySQL (XAMPP & phpMyAdmin)
+
+1. Buka **XAMPP Control Panel**, lalu klik **Start** pada **Apache** dan **MySQL**.
+2. Buka browser dan kunjungi **`http://localhost/phpmyadmin`**.
+3. Klik **New** di sidebar kiri → masukkan nama database **`finva_db`** → klik **Create**.
+4. Kembali ke terminal di folder project, lalu jalankan migrasi tabel Laravel:
+
+```bash
+php artisan migrate
+```
+
+Jika berhasil, tabel `users`, `workspaces`, dan tabel bawaan Laravel akan otomatis terbuat di dalam database `finva_db`.
+
+---
+
+## 6. Menjalankan Project Laravel
+
+Jalankan server pengembangan Laravel dengan command:
+
+```bash
+php artisan serve
+```
+
+Jika muncul pesan:
+```text
+INFO  Server running on [http://127.0.0.1:8000].
+```
+
+Buka browser dan akses alamat berikut:
+👉 **`http://127.0.0.1:8000`**
+
+---
+
+## 7. Command Penting Lainnya & Troubleshooting
+
+- **Menghentikan server:** Tekan `Ctrl + C` di terminal.
+- **Jika habis mengubah file `.env`:** Bersihkan cache konfigurasi lalu jalankan ulang server:
+  ```bash
+  php artisan config:clear
+  php artisan serve
+  ```
+- **Error `Unknown database 'finva_db'`:** Pastikan nama database `finva_db` sudah dibuat di `http://localhost/phpmyadmin` dan service **MySQL** di XAMPP dalam status menyala (hijau).
+- **Error `No application encryption key has been specified`:** Jalankan `php artisan key:generate`.
+- **Error `Class "Laravel\Socialite\..." not found`:** Jalankan ulang `composer install`.
