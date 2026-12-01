@@ -12,7 +12,7 @@
 
 <div class="min-h-screen bg-[#FDFEFC] text-[#142316] flex flex-col justify-between py-8 px-4 sm:px-6 lg:px-8 selection:bg-[#EBF5ED] selection:text-[#142316]">
   <!-- Top Header Navigation -->
-  <div class="max-w-[1240px] w-full mx-auto flex items-center justify-between">
+  <div class="max-w-310 w-full mx-auto flex items-center justify-between">
     <a href="{{ route('home') }}" class="inline-flex items-center gap-2 text-sm font-medium text-gray-500 hover:text-[#142316] transition-colors group px-3 py-1.5 rounded-full hover:bg-gray-100/70">
       <i data-lucide="arrow-left" class="w-4 h-4 transition-transform group-hover:-translate-x-1"></i>
       <span>Back to Home</span>
@@ -27,7 +27,7 @@
   </div>
 
   <!-- Main Centered Auth Container -->
-  <div class="w-full max-w-[480px] mx-auto my-8">
+  <div class="w-full max-w-120 mx-auto my-8">
     <div class="bg-white rounded-3xl border border-gray-100 shadow-[0_10px_40px_rgba(20,35,22,0.06)] p-6 sm:p-9 transition-all">
       <!-- Logo badge -->
       <div class="flex flex-col items-center text-center mb-6">
@@ -285,7 +285,7 @@
     </div>
   </div>
 
-  <footer class="w-full max-w-[1240px] mx-auto text-center py-4">
+  <footer class="w-full max-w-310 mx-auto text-center py-4">
     <p class="text-xs text-gray-400">© {{ date('Y') }} Finva Inc. Automated financial tracking &amp; Google Sheets sync.</p>
   </footer>
 </div>
